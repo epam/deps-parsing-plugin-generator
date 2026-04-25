@@ -1,0 +1,26 @@
+version: "3.4"
+
+services:
+  {{ cookiecutter.service_name }}:
+    image: {{ cookiecutter.service_name }}:latest
+    build:
+      context: .
+      dockerfile: ./etc/{{ cookiecutter.project_slug }}/Dockerfile
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+    env_file: ./etc/{{ cookiecutter.project_slug }}/env/.dev.env
+    volumes:
+      - ./src/{{ cookiecutter.pkg_name }}:/app/{{ cookiecutter.pkg_name }}
+      - ./src/poetry.lock:/app/poetry.lock
+      - ./src/pyproject.toml:/app/pyproject.toml
+      - ./vendors:/vendors
+      - ./src/setup.cfg:/app/setup.cfg
+    networks:
+      - deps-network
+    tty: true
+    stdin_open: true
+
+networks:
+  deps-network:
+      external: true
+

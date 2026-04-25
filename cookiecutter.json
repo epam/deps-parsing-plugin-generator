@@ -1,0 +1,11 @@
+{
+  "product_name": "deps",
+  "document_type": "Plugin",
+  "service_name": "{{ cookiecutter.document_type|lower|replace(' ', '-')|replace('_', '-') }}",
+  "project_slug": "{{ cookiecutter.product_name }}-{{ cookiecutter.service_name }}",
+  "pkg_name": "{{ cookiecutter.project_slug|replace('-', '_') }}",
+  "project_version": "0.1.0",
+  "project_short_description": "Plugin for document type {{ cookiecutter.document_type }}",
+  "docker_repository": "",
+  "docker_base_image": "python:3.12.11-slim"
+}

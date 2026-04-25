@@ -1,0 +1,6 @@
+image:
+  path: "/deps-platform/{{ cookiecutter.project_slug }}"
+resources: {}
+
+{{ cookiecutter.pkg_name }}_settings:
+  ENV: insurance
